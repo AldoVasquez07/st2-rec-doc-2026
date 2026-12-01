@@ -1,0 +1,67 @@
+﻿antecesor,cultivo,nivel,respaldo
+Cebolla,Cebolla,desfavorable,respaldado: misma familia (patogenos comunes)
+Cebolla,Maiz Chala,favorable,SIN respaldo en la justificacion recibida
+Cebolla,Ajo,desfavorable,respaldado: misma familia (patogenos comunes)
+Cebolla,Alfalfa,favorable,SIN respaldo en la justificacion recibida
+Maiz Chala,Cebolla,favorable,SIN respaldo en la justificacion recibida
+Maiz Chala,Maiz Chala,desfavorable,respaldado: misma familia (patogenos comunes)
+Maiz Chala,Ajo,favorable,SIN respaldo en la justificacion recibida
+Maiz Chala,Papa,favorable,SIN respaldo en la justificacion recibida
+Maiz Chala,Arveja Grano Verde,favorable,SIN respaldo en la justificacion recibida
+Maiz Chala,Haba Grano Verde,favorable,SIN respaldo en la justificacion recibida
+Maiz Chala,Alfalfa,favorable,SIN respaldo en la justificacion recibida
+Maiz Chala,Frijol Vainita,favorable,SIN respaldo en la justificacion recibida
+Ajo,Cebolla,desfavorable,respaldado: misma familia (patogenos comunes)
+Ajo,Maiz Chala,favorable,SIN respaldo en la justificacion recibida
+Ajo,Ajo,desfavorable,respaldado: misma familia (patogenos comunes)
+Ajo,Alfalfa,favorable,SIN respaldo en la justificacion recibida
+Papa,Cebolla,favorable,SIN respaldo en la justificacion recibida
+Papa,Maiz Chala,favorable,SIN respaldo en la justificacion recibida
+Papa,Ajo,favorable,SIN respaldo en la justificacion recibida
+Papa,Papa,desfavorable,respaldado: misma familia (patogenos comunes)
+Papa,Arveja Grano Verde,favorable,SIN respaldo en la justificacion recibida
+Papa,Haba Grano Verde,favorable,SIN respaldo en la justificacion recibida
+Papa,Alfalfa,favorable,SIN respaldo en la justificacion recibida
+Papa,Frijol Vainita,favorable,SIN respaldo en la justificacion recibida
+Zanahoria,Maiz Chala,favorable,SIN respaldo en la justificacion recibida
+Zanahoria,Zanahoria,desfavorable,respaldado: misma familia (patogenos comunes)
+Zanahoria,Alfalfa,favorable,SIN respaldo en la justificacion recibida
+Zanahoria,Apio,desfavorable,respaldado: misma familia (patogenos comunes)
+Arveja Grano Verde,Cebolla,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Arveja Grano Verde,Maiz Chala,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Arveja Grano Verde,Ajo,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Arveja Grano Verde,Papa,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Arveja Grano Verde,Zanahoria,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Arveja Grano Verde,Arveja Grano Verde,desfavorable,respaldado: misma familia (patogenos comunes)
+Arveja Grano Verde,Haba Grano Verde,desfavorable,respaldado: misma familia (patogenos comunes)
+Arveja Grano Verde,Apio,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Arveja Grano Verde,Frijol Vainita,desfavorable,respaldado: misma familia (patogenos comunes)
+Haba Grano Verde,Cebolla,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Haba Grano Verde,Maiz Chala,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Haba Grano Verde,Ajo,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Haba Grano Verde,Papa,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Haba Grano Verde,Zanahoria,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Haba Grano Verde,Arveja Grano Verde,desfavorable,respaldado: misma familia (patogenos comunes)
+Haba Grano Verde,Haba Grano Verde,desfavorable,respaldado: misma familia (patogenos comunes)
+Haba Grano Verde,Apio,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Haba Grano Verde,Frijol Vainita,desfavorable,respaldado: misma familia (patogenos comunes)
+Alfalfa,Cebolla,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Alfalfa,Maiz Chala,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Alfalfa,Ajo,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Alfalfa,Papa,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Alfalfa,Zanahoria,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Alfalfa,Alfalfa,desfavorable,respaldado: misma familia (patogenos comunes)
+Alfalfa,Apio,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Apio,Maiz Chala,favorable,SIN respaldo en la justificacion recibida
+Apio,Zanahoria,desfavorable,respaldado: misma familia (patogenos comunes)
+Apio,Alfalfa,favorable,SIN respaldo en la justificacion recibida
+Apio,Apio,desfavorable,respaldado: misma familia (patogenos comunes)
+Frijol Vainita,Cebolla,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Frijol Vainita,Maiz Chala,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Frijol Vainita,Ajo,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Frijol Vainita,Papa,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Frijol Vainita,Zanahoria,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Frijol Vainita,Arveja Grano Verde,desfavorable,respaldado: misma familia (patogenos comunes)
+Frijol Vainita,Haba Grano Verde,desfavorable,respaldado: misma familia (patogenos comunes)
+Frijol Vainita,Apio,favorable,respaldado: leguminosa fija N (alfalfa: levantamiento del alfalfar)
+Frijol Vainita,Frijol Vainita,desfavorable,respaldado: misma familia (patogenos comunes)

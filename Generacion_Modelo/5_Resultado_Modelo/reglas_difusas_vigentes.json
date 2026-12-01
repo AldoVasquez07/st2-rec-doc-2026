@@ -1,0 +1,278 @@
+[
+ {
+  "id": "R01",
+  "si": {
+   "temperatura": [
+    "adecuada"
+   ],
+   "ph": [
+    "adecuado"
+   ],
+   "textura": [
+    "adecuada"
+   ],
+   "antecesor": [
+    "favorable"
+   ],
+   "helada": [
+    "sin_riesgo"
+   ],
+   "epoca": [
+    "tipica"
+   ]
+  },
+  "entonces": "alta",
+  "origen": "investigacion+ajuste",
+  "texto": "Condiciones edafoclimáticas óptimas y antecesor favorable garantizan el máximo rendimiento del cultivo.",
+  "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+ },
+ {
+  "id": "R02",
+  "si": {
+   "temperatura": [
+    "adecuada"
+   ],
+   "ph": [
+    "adecuado"
+   ],
+   "textura": [
+    "adecuada"
+   ],
+   "antecesor": [
+    "neutro"
+   ],
+   "helada": [
+    "sin_riesgo"
+   ],
+   "epoca": [
+    "tipica"
+   ]
+  },
+  "entonces": "alta",
+  "origen": "investigacion+ajuste",
+  "texto": "Suelo y clima en rango óptimo con antecesor neutro permiten un alto potencial productivo.",
+  "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+ },
+ {
+  "id": "R03",
+  "si": {
+   "helada": [
+    "con_riesgo"
+   ],
+   "temperatura": [
+    "inadecuada"
+   ]
+  },
+  "entonces": "baja",
+  "origen": "investigacion",
+  "texto": "Ocurrencia de heladas en cultivo sensible o fuera de temperatura media viable limita drásticamente el desarrollo.",
+  "fuente": "https://www.senamhi.gob.pe/"
+ },
+ {
+  "id": "R04",
+  "si": {
+   "antecesor": [
+    "desfavorable"
+   ]
+  },
+  "entonces": "baja",
+  "origen": "investigacion",
+  "texto": "Siembra tras un antecesor de la misma familia fitosanitaria incrementa la incidencia de plagas y enfermedades del suelo.",
+  "fuente": "https://www.senasa.gob.pe/senasa/descargasarchivos/2020/07/Guia-BPA-CEBOLLA.pdf"
+ },
+ {
+  "id": "R05",
+  "si": {
+   "ph": [
+    "inadecuado"
+   ]
+  },
+  "entonces": "baja",
+  "origen": "investigacion",
+  "texto": "Un pH fuera del rango de tolerancia absoluta genera toxicidad de sales/carbonatos o fijación severa de nutrientes.",
+  "fuente": "https://www.fao.org/soils-portal/soil-management/es/"
+ },
+ {
+  "id": "R06",
+  "si": {
+   "temperatura": [
+    "inadecuada"
+   ]
+  },
+  "entonces": "baja",
+  "origen": "investigacion",
+  "texto": "Temperaturas fuera de los límites biológicos mínimos o máximos impiden el crecimiento vegetativo o la tuberización.",
+  "fuente": "https://ecocrop.fao.org/"
+ },
+ {
+  "id": "R07",
+  "si": {
+   "textura": [
+    "inadecuada"
+   ]
+  },
+  "entonces": "media",
+  "origen": "investigacion",
+  "texto": "Una textura inadecuada limita el drenaje o la retención de agua, actuando como moderador de la productividad.",
+  "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+ },
+ {
+  "id": "R08",
+  "si": {
+   "temperatura": [
+    "adecuada"
+   ],
+   "ph": [
+    "adecuado"
+   ],
+   "textura": [
+    "inadecuada"
+   ],
+   "antecesor": [
+    "favorable"
+   ],
+   "helada": [
+    "sin_riesgo"
+   ]
+  },
+  "entonces": "media",
+  "origen": "investigacion",
+  "texto": "Buen clima y antecesor positivo compensan parcialmente una textura no óptima, alcanzando aptitud media.",
+  "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+ },
+ {
+  "id": "R09",
+  "si": {
+   "temperatura": [
+    "adecuada"
+   ],
+   "ph": [
+    "adecuado"
+   ],
+   "textura": [
+    "adecuada"
+   ],
+   "antecesor": [
+    "favorable"
+   ],
+   "epoca": [
+    "poco_usual"
+   ]
+  },
+  "entonces": "media",
+  "origen": "investigacion",
+  "texto": "Sembrar en época poco usual expone al cultivo a variaciones térmicas desfavorables o menor fotoperiodo en Arequipa.",
+  "fuente": "https://www.gob.pe/institucion/inia/"
+ },
+ {
+  "id": "R10",
+  "si": {
+   "antecesor": [
+    "favorable"
+   ],
+   "ph": [
+    "adecuado"
+   ],
+   "temperatura": [
+    "adecuada"
+   ],
+   "helada": [
+    "con_riesgo"
+   ]
+  },
+  "entonces": "media",
+  "origen": "investigacion",
+  "texto": "El riesgo de helada reduce la velocidad de crecimiento pero mantiene la aptitud media.",
+  "fuente": "https://www.gob.pe/institucion/inia/"
+ },
+ {
+  "id": "R11",
+  "si": {
+   "ph": [
+    "adecuado"
+   ],
+   "temperatura": [
+    "adecuada"
+   ],
+   "antecesor": [
+    "neutro"
+   ],
+   "epoca": [
+    "tipica"
+   ],
+   "helada": [
+    "sin_riesgo"
+   ]
+  },
+  "entonces": "alta",
+  "origen": "investigacion",
+  "texto": "Variables térmicas, edáficas y de calendario en rango normal garantizan alta viabilidad agronómica.",
+  "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+ },
+ {
+  "id": "R12",
+  "si": {
+   "temperatura": [
+    "inadecuada"
+   ],
+   "ph": [
+    "inadecuado"
+   ]
+  },
+  "entonces": "baja",
+  "origen": "investigacion",
+  "texto": "La coincidencia de estrés térmico y estrés edáfico por pH invalida la recomendación del cultivo.",
+  "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+ },
+ {
+  "id": "R13",
+  "si": {
+   "temperatura": [
+    "adecuada"
+   ],
+   "ph": [
+    "adecuado"
+   ],
+   "textura": [
+    "adecuada"
+   ],
+   "antecesor": [
+    "neutro"
+   ],
+   "helada": [
+    "sin_riesgo"
+   ],
+   "epoca": [
+    "poco_usual"
+   ]
+  },
+  "entonces": "media",
+  "origen": "ajuste_notebook",
+  "texto": "Con suelo y clima adecuados pero en época poco usual de siembra, la aptitud baja a media.",
+  "fuente": "Análogo a R09 para antecesor neutro; pendiente de visto bueno del panel"
+ },
+ {
+  "id": "R14",
+  "si": {
+   "temperatura": [
+    "adecuada"
+   ],
+   "ph": [
+    "adecuado"
+   ],
+   "textura": [
+    "adecuada"
+   ],
+   "antecesor": [
+    "neutro"
+   ],
+   "helada": [
+    "con_riesgo"
+   ]
+  },
+  "entonces": "media",
+  "origen": "ajuste_notebook",
+  "texto": "Con suelo y clima adecuados pero con riesgo de helada, la aptitud baja a media.",
+  "fuente": "Análogo a R10 para antecesor neutro; pendiente de visto bueno del panel"
+ }
+]

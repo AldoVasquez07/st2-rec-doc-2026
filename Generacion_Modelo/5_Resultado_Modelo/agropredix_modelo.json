@@ -23,7 +23,8 @@
   ],
   "clima_desde": "2015-08-01",
   "clima_hasta": "2026-05-31",
-  "generado": "2026-11-16"
+  "generado": "2026-12-01",
+  "rotacion_solo_respaldada": true
  },
  "cultivos": {
   "14030100000": {
@@ -32,19 +33,21 @@
    "familia": "Amaryllidaceae",
    "tipo": "hortaliza",
    "ph": [
-    5.0,
+    5.4,
     6.0,
-    7.5,
+    6.8,
     8.5
    ],
    "temp": [
-    5,
+    7,
     13,
     24,
-    32
+    30
    ],
    "textura_pref": "medio",
-   "tolera_helada": 0
+   "tolera_helada": 1,
+   "confianza": "ALTA",
+   "fuente": "SENASA (2020) Guia BPA Cebolla / FAO EcoCrop"
   },
   "14050060000": {
    "nombre": "Maiz Chala",
@@ -52,19 +55,21 @@
    "familia": "Poaceae",
    "tipo": "forraje",
    "ph": [
-    4.8,
+    5.0,
     5.8,
     7.5,
     8.5
    ],
    "temp": [
-    8,
+    10,
     18,
     28,
     35
    ],
    "textura_pref": "medio",
-   "tolera_helada": 0
+   "tolera_helada": 0,
+   "confianza": "ALTA",
+   "fuente": "INIA Peru / FAO-56"
   },
   "14030030000": {
    "nombre": "Ajo",
@@ -72,39 +77,43 @@
    "familia": "Amaryllidaceae",
    "tipo": "hortaliza",
    "ph": [
-    5.0,
+    5.2,
     6.0,
-    7.5,
+    7.0,
     8.5
    ],
    "temp": [
-    4,
-    12,
+    7,
+    13,
     24,
     30
    ],
    "textura_pref": "medio",
-   "tolera_helada": 1
+   "tolera_helada": 1,
+   "confianza": "ALTA",
+   "fuente": "MIDAGRI (2018) / INIA Arequipa"
   },
   "14040090000": {
    "nombre": "Papa",
    "nombre_sisagri": "PAPA (agrupa mejoradas y nativas)",
    "familia": "Solanaceae",
-   "tipo": "raiz_tuberculo",
+   "tipo": "tuberculo",
    "ph": [
-    4.5,
+    4.8,
     5.5,
-    7.0,
+    6.8,
     8.0
    ],
    "temp": [
-    3,
-    10,
+    7,
+    12,
     20,
     28
    ],
-   "textura_pref": "ligero",
-   "tolera_helada": 0
+   "textura_pref": "medio",
+   "tolera_helada": 0,
+   "confianza": "ALTA",
+   "fuente": "CIP / FAO EcoCrop"
   },
   "14030220000": {
    "nombre": "Zanahoria",
@@ -112,19 +121,21 @@
    "familia": "Apiaceae",
    "tipo": "hortaliza",
    "ph": [
-    5.0,
-    6.0,
-    7.0,
+    5.2,
+    5.8,
+    6.8,
     8.0
    ],
    "temp": [
-    4,
-    14,
+    7,
+    15,
     22,
     28
    ],
-   "textura_pref": "ligero",
-   "tolera_helada": 0
+   "textura_pref": "medio",
+   "tolera_helada": 1,
+   "confianza": "ALTA",
+   "fuente": "FAO EcoCrop / Agrobanco"
   },
   "14030050000": {
    "nombre": "Arveja Grano Verde",
@@ -132,19 +143,21 @@
    "familia": "Fabaceae",
    "tipo": "leguminosa",
    "ph": [
-    5.0,
-    6.0,
-    7.5,
-    8.5
+    5.2,
+    5.8,
+    6.8,
+    8.0
    ],
    "temp": [
-    4,
-    12,
+    5,
+    13,
     20,
     28
    ],
    "textura_pref": "medio",
-   "tolera_helada": 0
+   "tolera_helada": 1,
+   "confianza": "ALTA",
+   "fuente": "INIA / FAO EcoCrop"
   },
   "14030370000": {
    "nombre": "Haba Grano Verde",
@@ -152,19 +165,21 @@
    "familia": "Fabaceae",
    "tipo": "leguminosa",
    "ph": [
-    5.0,
+    5.2,
     6.0,
     7.5,
-    8.5
+    8.4
    ],
    "temp": [
-    3,
+    5,
     12,
     20,
-    28
+    27
    ],
-   "textura_pref": "pesado",
-   "tolera_helada": 1
+   "textura_pref": "medio",
+   "tolera_helada": 1,
+   "confianza": "ALTA",
+   "fuente": "INIA / FAO EcoCrop"
   },
   "12010010000": {
    "nombre": "Alfalfa",
@@ -172,9 +187,9 @@
    "familia": "Fabaceae",
    "tipo": "forraje",
    "ph": [
-    5.5,
+    5.8,
     6.5,
-    7.5,
+    7.8,
     8.5
    ],
    "temp": [
@@ -184,7 +199,9 @@
     35
    ],
    "textura_pref": "medio",
-   "tolera_helada": 1
+   "tolera_helada": 1,
+   "confianza": "ALTA",
+   "fuente": "UNALM / FAO EcoCrop"
   },
   "14030060000": {
    "nombre": "Apio",
@@ -192,19 +209,21 @@
    "familia": "Apiaceae",
    "tipo": "hortaliza",
    "ph": [
-    5.0,
+    5.5,
     6.0,
-    7.5,
-    8.5
+    7.0,
+    8.2
    ],
    "temp": [
-    5,
+    8,
     15,
     21,
     28
    ],
-   "textura_pref": "pesado",
-   "tolera_helada": 0
+   "textura_pref": "medio",
+   "tolera_helada": 0,
+   "confianza": "MEDIA",
+   "fuente": "FAO EcoCrop / INIA"
   },
   "14030360000": {
    "nombre": "Frijol Vainita",
@@ -215,16 +234,18 @@
     5.0,
     6.0,
     7.5,
-    8.5
+    8.2
    ],
    "temp": [
-    8,
-    16,
-    24,
+    10,
+    18,
+    26,
     32
    ],
-   "textura_pref": "ligero",
-   "tolera_helada": 0
+   "textura_pref": "medio",
+   "tolera_helada": 0,
+   "confianza": "ALTA",
+   "fuente": "INIA / FAO EcoCrop"
   }
  },
  "familias": {
@@ -349,7 +370,7 @@
    "Zanahoria": "favorable",
    "Arveja Grano Verde": "desfavorable",
    "Haba Grano Verde": "desfavorable",
-   "Alfalfa": "desfavorable",
+   "Alfalfa": "neutro",
    "Apio": "favorable",
    "Frijol Vainita": "desfavorable"
   },
@@ -361,7 +382,7 @@
    "Zanahoria": "favorable",
    "Arveja Grano Verde": "desfavorable",
    "Haba Grano Verde": "desfavorable",
-   "Alfalfa": "desfavorable",
+   "Alfalfa": "neutro",
    "Apio": "favorable",
    "Frijol Vainita": "desfavorable"
   },
@@ -371,11 +392,11 @@
    "Ajo": "favorable",
    "Papa": "favorable",
    "Zanahoria": "favorable",
-   "Arveja Grano Verde": "desfavorable",
-   "Haba Grano Verde": "desfavorable",
+   "Arveja Grano Verde": "neutro",
+   "Haba Grano Verde": "neutro",
    "Alfalfa": "desfavorable",
    "Apio": "favorable",
-   "Frijol Vainita": "desfavorable"
+   "Frijol Vainita": "neutro"
   },
   "Apio": {
    "Cebolla": "neutro",
@@ -397,7 +418,7 @@
    "Zanahoria": "favorable",
    "Arveja Grano Verde": "desfavorable",
    "Haba Grano Verde": "desfavorable",
-   "Alfalfa": "desfavorable",
+   "Alfalfa": "neutro",
    "Apio": "favorable",
    "Frijol Vainita": "desfavorable"
   }
@@ -416,7 +437,189 @@
      "adecuada"
     ],
     "antecesor": [
-     "favorable",
+     "favorable"
+    ],
+    "helada": [
+     "sin_riesgo"
+    ],
+    "epoca": [
+     "tipica"
+    ]
+   },
+   "entonces": "alta",
+   "origen": "investigacion+ajuste",
+   "texto": "Condiciones edafoclimáticas óptimas y antecesor favorable garantizan el máximo rendimiento del cultivo.",
+   "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+  },
+  {
+   "id": "R02",
+   "si": {
+    "temperatura": [
+     "adecuada"
+    ],
+    "ph": [
+     "adecuado"
+    ],
+    "textura": [
+     "adecuada"
+    ],
+    "antecesor": [
+     "neutro"
+    ],
+    "helada": [
+     "sin_riesgo"
+    ],
+    "epoca": [
+     "tipica"
+    ]
+   },
+   "entonces": "alta",
+   "origen": "investigacion+ajuste",
+   "texto": "Suelo y clima en rango óptimo con antecesor neutro permiten un alto potencial productivo.",
+   "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+  },
+  {
+   "id": "R03",
+   "si": {
+    "helada": [
+     "con_riesgo"
+    ],
+    "temperatura": [
+     "inadecuada"
+    ]
+   },
+   "entonces": "baja",
+   "origen": "investigacion",
+   "texto": "Ocurrencia de heladas en cultivo sensible o fuera de temperatura media viable limita drásticamente el desarrollo.",
+   "fuente": "https://www.senamhi.gob.pe/"
+  },
+  {
+   "id": "R04",
+   "si": {
+    "antecesor": [
+     "desfavorable"
+    ]
+   },
+   "entonces": "baja",
+   "origen": "investigacion",
+   "texto": "Siembra tras un antecesor de la misma familia fitosanitaria incrementa la incidencia de plagas y enfermedades del suelo.",
+   "fuente": "https://www.senasa.gob.pe/senasa/descargasarchivos/2020/07/Guia-BPA-CEBOLLA.pdf"
+  },
+  {
+   "id": "R05",
+   "si": {
+    "ph": [
+     "inadecuado"
+    ]
+   },
+   "entonces": "baja",
+   "origen": "investigacion",
+   "texto": "Un pH fuera del rango de tolerancia absoluta genera toxicidad de sales/carbonatos o fijación severa de nutrientes.",
+   "fuente": "https://www.fao.org/soils-portal/soil-management/es/"
+  },
+  {
+   "id": "R06",
+   "si": {
+    "temperatura": [
+     "inadecuada"
+    ]
+   },
+   "entonces": "baja",
+   "origen": "investigacion",
+   "texto": "Temperaturas fuera de los límites biológicos mínimos o máximos impiden el crecimiento vegetativo o la tuberización.",
+   "fuente": "https://ecocrop.fao.org/"
+  },
+  {
+   "id": "R07",
+   "si": {
+    "textura": [
+     "inadecuada"
+    ]
+   },
+   "entonces": "media",
+   "origen": "investigacion",
+   "texto": "Una textura inadecuada limita el drenaje o la retención de agua, actuando como moderador de la productividad.",
+   "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+  },
+  {
+   "id": "R08",
+   "si": {
+    "temperatura": [
+     "adecuada"
+    ],
+    "ph": [
+     "adecuado"
+    ],
+    "textura": [
+     "inadecuada"
+    ],
+    "antecesor": [
+     "favorable"
+    ],
+    "helada": [
+     "sin_riesgo"
+    ]
+   },
+   "entonces": "media",
+   "origen": "investigacion",
+   "texto": "Buen clima y antecesor positivo compensan parcialmente una textura no óptima, alcanzando aptitud media.",
+   "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
+  },
+  {
+   "id": "R09",
+   "si": {
+    "temperatura": [
+     "adecuada"
+    ],
+    "ph": [
+     "adecuado"
+    ],
+    "textura": [
+     "adecuada"
+    ],
+    "antecesor": [
+     "favorable"
+    ],
+    "epoca": [
+     "poco_usual"
+    ]
+   },
+   "entonces": "media",
+   "origen": "investigacion",
+   "texto": "Sembrar en época poco usual expone al cultivo a variaciones térmicas desfavorables o menor fotoperiodo en Arequipa.",
+   "fuente": "https://www.gob.pe/institucion/inia/"
+  },
+  {
+   "id": "R10",
+   "si": {
+    "antecesor": [
+     "favorable"
+    ],
+    "ph": [
+     "adecuado"
+    ],
+    "temperatura": [
+     "adecuada"
+    ],
+    "helada": [
+     "con_riesgo"
+    ]
+   },
+   "entonces": "media",
+   "origen": "investigacion",
+   "texto": "El riesgo de helada reduce la velocidad de crecimiento pero mantiene la aptitud media.",
+   "fuente": "https://www.gob.pe/institucion/inia/"
+  },
+  {
+   "id": "R11",
+   "si": {
+    "ph": [
+     "adecuado"
+    ],
+    "temperatura": [
+     "adecuada"
+    ],
+    "antecesor": [
      "neutro"
     ],
     "epoca": [
@@ -427,130 +630,75 @@
     ]
    },
    "entonces": "alta",
-   "texto": "clima, suelo, rotación y época son favorables"
+   "origen": "investigacion",
+   "texto": "Variables térmicas, edáficas y de calendario en rango normal garantizan alta viabilidad agronómica.",
+   "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
   },
   {
-   "id": "R02",
-   "si": {
-    "antecesor": [
-     "favorable"
-    ],
-    "temperatura": [
-     "adecuada"
-    ],
-    "ph": [
-     "adecuado"
-    ]
-   },
-   "entonces": "alta",
-   "texto": "el cultivo anterior ayuda y el clima y la acidez del suelo son adecuados"
-  },
-  {
-   "id": "R03",
+   "id": "R12",
    "si": {
     "temperatura": [
-     "adecuada"
-    ],
-    "ph": [
-     "adecuado"
-    ],
-    "textura": [
-     "adecuada"
-    ],
-    "antecesor": [
-     "desfavorable"
-    ]
-   },
-   "entonces": "media",
-   "texto": "clima y suelo sirven, pero el cultivo anterior no es el mejor antecesor"
-  },
-  {
-   "id": "R04",
-   "si": {
-    "temperatura": [
-     "adecuada"
-    ],
-    "ph": [
-     "adecuado"
-    ],
-    "textura": [
      "inadecuada"
-    ]
-   },
-   "entonces": "media",
-   "texto": "clima y acidez sirven, pero el tipo de suelo no es el ideal"
-  },
-  {
-   "id": "R05",
-   "si": {
-    "temperatura": [
-     "adecuada"
     ],
     "ph": [
      "inadecuado"
-    ]
-   },
-   "entonces": "media",
-   "texto": "el clima sirve, pero la acidez del suelo no es la ideal"
-  },
-  {
-   "id": "R06",
-   "si": {
-    "ph": [
-     "inadecuado"
-    ],
-    "textura": [
-     "inadecuada"
     ]
    },
    "entonces": "baja",
-   "texto": "ni la acidez ni el tipo de suelo son adecuados"
+   "origen": "investigacion",
+   "texto": "La coincidencia de estrés térmico y estrés edáfico por pH invalida la recomendación del cultivo.",
+   "fuente": "https://www.fao.org/4/x5648e/x5648e00.htm"
   },
   {
-   "id": "R07",
+   "id": "R13",
    "si": {
     "temperatura": [
      "adecuada"
+    ],
+    "ph": [
+     "adecuado"
+    ],
+    "textura": [
+     "adecuada"
+    ],
+    "antecesor": [
+     "neutro"
+    ],
+    "helada": [
+     "sin_riesgo"
     ],
     "epoca": [
      "poco_usual"
     ]
    },
    "entonces": "media",
-   "texto": "el clima sirve, pero no es una época habitual de siembra en la zona"
+   "origen": "ajuste_notebook",
+   "texto": "Con suelo y clima adecuados pero en época poco usual de siembra, la aptitud baja a media.",
+   "fuente": "Análogo a R09 para antecesor neutro; pendiente de visto bueno del panel"
   },
   {
-   "id": "R08",
+   "id": "R14",
    "si": {
     "temperatura": [
-     "inadecuada"
-    ]
-   },
-   "entonces": "baja",
-   "texto": "la temperatura de este mes no es adecuada para el cultivo"
-  },
-  {
-   "id": "R09",
-   "si": {
+     "adecuada"
+    ],
+    "ph": [
+     "adecuado"
+    ],
+    "textura": [
+     "adecuada"
+    ],
+    "antecesor": [
+     "neutro"
+    ],
     "helada": [
      "con_riesgo"
     ]
    },
-   "entonces": "baja",
-   "texto": "hay riesgo de helada y el cultivo no la tolera"
-  },
-  {
-   "id": "R10",
-   "si": {
-    "antecesor": [
-     "desfavorable"
-    ],
-    "epoca": [
-     "poco_usual"
-    ]
-   },
-   "entonces": "baja",
-   "texto": "la rotación no ayuda y además no es época habitual de siembra"
+   "entonces": "media",
+   "origen": "ajuste_notebook",
+   "texto": "Con suelo y clima adecuados pero con riesgo de helada, la aptitud baja a media.",
+   "fuente": "Análogo a R10 para antecesor neutro; pendiente de visto bueno del panel"
   }
  ],
  "distritos": {
