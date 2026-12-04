@@ -1,0 +1,7 @@
+﻿Alerta,Nivel,Condición actual,¿De acuerdo? (Sí/No),Valor que propone,Comentario
+Hongos de las hojas,Medio,Humedad media ≥ 70 % y temperatura 10–25 °C,Sí,Humedad media ≥ 70 % y temperatura 10–25 °C,"Correcto. Es el umbral de incubación estándar para hongos foliares (ej. mildiu, roya, alternaria) bajo humedad moderada-alta."
+Hongos de las hojas,Alto,Humedad media ≥ 80 % y temperatura 12–22 °C,No,Humedad media ≥ 80 % y temperatura 15–28 °C,El rango térmico superior de 22 °C es demasiado estrecho; la temperatura óptima de desarrollo infectivo de la mayoría de patógenos foliares alcanza los 26–28 °C.
+Oídio,Medio,Humedad 50–80 % y temperatura 18–28 °C,Sí,Humedad 50–80 % y temperatura 18–28 °C,Correcto. El oídio prolifera en ambientes moderadamente secos o húmedos sin requerir agua libre sobre el follaje.
+Oídio,Alto,Humedad 60–80 % y temperatura 22–28 °C,No,Humedad nocturna ≥ 75 % y temperatura 20–28 °C,"El riesgo alto se desencadena con picos de HR nocturna (≥75–85%) que estimulan la esporulación, seguidos de días cálidos (20–28 °C)."
+Plagas de calor seco,Medio,Temperatura ≥ 20 °C y humedad ≤ 60 %,Sí,Temperatura ≥ 20 °C y humedad ≤ 60 %,Adecuado como alerta preventiva para proliferación de ácaros (arañita roja) y trips en clima templado-seco.
+Plagas de calor seco,Alto,"Temperatura ≥ 23 °C, humedad ≤ 50 % y lluvia total ≤ 1 mm",No,"Temperatura ≥ 25 °C, humedad ≤ 50 % y sin lluvias (>3 días)",Para alerta alta de plagas se requiere temperatura sostenida (≥25 °C) y un periodo seco acumulado (≥3 días sin lluvia o <2 mm semanales).

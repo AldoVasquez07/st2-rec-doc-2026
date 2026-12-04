@@ -1,0 +1,4 @@
+﻿Descripción del agricultor,% arcilla asumido,¿De acuerdo? (Sí/No),Valor que propone,Comentario
+Suelta,10,Sí,10,El 10% representa adecuadamente la fracción de arcilla en suelos de textura suelta/arenosa (rango típico 5–15% según clasificación USDA).
+Media,20,Sí,20,El 20% coincide con el valor representativo central de suelos francos de textura media (rango típico 10–27%).
+Pesada,40,No,45,"Aunque el límite inferior de la clase arcillosa es 40%, para un suelo catalogado como ""pesado"" el valor medio adecuado es 45–50% para distinguirlo de suelos franco-arcillosos."
