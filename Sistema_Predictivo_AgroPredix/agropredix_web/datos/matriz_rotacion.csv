@@ -1,0 +1,11 @@
+antecesor \ cultivo,Cebolla,Maiz Chala,Ajo,Papa,Zanahoria,Arveja Grano Verde,Haba Grano Verde,Alfalfa,Apio,Frijol Vainita
+Cebolla,desfavorable,favorable,desfavorable,neutro,neutro,neutro,neutro,favorable,neutro,neutro
+Maiz Chala,favorable,desfavorable,favorable,favorable,neutro,favorable,favorable,favorable,neutro,favorable
+Ajo,desfavorable,favorable,desfavorable,neutro,neutro,neutro,neutro,favorable,neutro,neutro
+Papa,favorable,favorable,favorable,desfavorable,neutro,favorable,favorable,favorable,neutro,favorable
+Zanahoria,neutro,favorable,neutro,neutro,desfavorable,neutro,neutro,favorable,desfavorable,neutro
+Arveja Grano Verde,favorable,favorable,favorable,favorable,favorable,desfavorable,desfavorable,neutro,favorable,desfavorable
+Haba Grano Verde,favorable,favorable,favorable,favorable,favorable,desfavorable,desfavorable,neutro,favorable,desfavorable
+Alfalfa,favorable,favorable,favorable,favorable,favorable,neutro,neutro,desfavorable,favorable,neutro
+Apio,neutro,favorable,neutro,neutro,desfavorable,neutro,neutro,favorable,desfavorable,neutro
+Frijol Vainita,favorable,favorable,favorable,favorable,favorable,desfavorable,desfavorable,neutro,favorable,desfavorable

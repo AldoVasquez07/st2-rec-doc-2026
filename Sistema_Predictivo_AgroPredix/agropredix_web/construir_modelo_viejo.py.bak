@@ -1,0 +1,112 @@
+"""Genera recomendaciones/motor/agropredix_modelo.json a partir de los CSV del modelo nuevo.
+Conserva del JSON actual: familias, reglas difusas, config y la familia de cada cultivo."""
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+RAIZ = Path(__file__).resolve().parent
+DATOS = RAIZ / 'datos'
+JSON_MODELO = RAIZ / 'recomendaciones' / 'motor' / 'agropredix_modelo.json'
+
+CAMPANAS = list(range(2015, 2025))   # campañas completas (agosto-julio); la 2025 está incompleta
+UMBRAL_EXITO = 1.0                    # éxito = rendimiento >= UMBRAL x mediana regional del cultivo
+
+
+def titulo(nombre_sisagri):
+    return nombre_sisagri.split('(')[0].strip().title()
+
+
+def main():
+    viejo = json.load(open(JSON_MODELO, encoding='utf-8'))
+    req = pd.read_csv(DATOS / 'requisitos_cultivos.csv')
+    rot = pd.read_csv(DATOS / 'matriz_rotacion.csv', index_col=0)
+    sue = pd.read_csv(DATOS / 'suelos_arequipa_distritos_completo.csv')
+    sis = pd.read_csv(DATOS / 'sisagri_arequipa_completo.csv')
+    clima = pd.read_csv(DATOS / 'clima_mensual_distritos.csv')
+
+    # ---------------- cultivos ----------------
+    cultivos = {}
+    for r in req.itertuples():
+        cod = str(int(r.COD_PRODUCTO))
+        previo = viejo['cultivos'].get(cod, {})
+        nombre = titulo(r.PRODUCTO)
+        cultivos[cod] = {
+            'nombre': nombre, 'nombre_sisagri': r.PRODUCTO,
+            'familia': previo.get('familia') or viejo['familias'].get(nombre, ''),
+            'tipo': r.tipo,
+            'ph': [float(r.ph_abs_min), float(r.ph_opt_min), float(r.ph_opt_max), float(r.ph_abs_max)],
+            'temp': [float(r.temp_abs_min), float(r.temp_opt_min), float(r.temp_opt_max), float(r.temp_abs_max)],
+            'textura_pref': r.textura_pref,
+            'tolera_helada': int(r.tolera_helada),
+        }
+    faltan = [c['nombre'] for c in cultivos.values() if not c['familia']]
+    if faltan:
+        sys.exit(f'Falta la familia botánica de: {faltan}. Agréguela en "familias" del JSON actual.')
+
+    # ---------------- rotación ----------------
+    rotacion = {a: {c: rot.loc[a, c] for c in rot.columns} for a in rot.index}
+    nombres = {c['nombre'] for c in cultivos.values()}
+    if set(rotacion) != nombres or any(set(v) != nombres for v in rotacion.values()):
+        sys.exit('La matriz de rotación no coincide con los cultivos de requisitos_cultivos.csv.')
+
+    # ---------------- distritos (suelo + clima) ----------------
+    clima = clima.set_index(['cod_ubigeo', 'mes'])
+    distritos = {}
+    for r in sue.itertuples():
+        clim = {}
+        for m in range(1, 13):
+            if (r.cod_ubigeo, m) not in clima.index:
+                sys.exit(f'Falta clima de {r.distrito} (ubigeo {r.cod_ubigeo}) mes {m}. Ejecute descargar_clima.py.')
+            c = clima.loc[(r.cod_ubigeo, m)]
+            clim[str(m)] = {'temp_media': float(c.temp_media), 'temp_max': float(c.temp_max),
+                            'temp_min': float(c.temp_min), 'p_helada': float(c.p_helada)}
+        nz = lambda v: None if pd.isna(v) else float(v)
+        distritos[r.distrito] = {
+            'cod_ubigeo': int(r.cod_ubigeo), 'provincia': r.provincia,
+            'ph': nz(r.phh2o), 'arcilla': nz(r.clay), 'arena': nz(r.sand), 'limo': nz(r.silt),
+            'nitrogeno_gkg': nz(r.nitrogen), 'carbono_org_gkg': nz(r.soc),
+            'metodo_suelo': r.metodo, 'clima': clim}
+
+    # ---------------- SISAGRI: calendario, historial, prior ----------------
+    sis = sis[sis.COD_PRODUCTO.isin(req.COD_PRODUCTO)].copy()
+    sis['camp'] = np.where(sis.MES >= 8, sis['AÑO'], sis['AÑO'] - 1)
+    sis = sis[sis.camp.isin(CAMPANAS)]
+
+    calendario = {d: {} for d in distritos}
+    for (dist, cod), g in sis.groupby(['DISTRITO', 'COD_PRODUCTO']):
+        if dist not in distritos:
+            continue
+        m = g.groupby('MES').SIEMBRA.sum().reindex(range(1, 13), fill_value=0.0)
+        if m.max() > 0:
+            calendario[dist][str(int(cod))] = {str(k): float(v / m.max()) for k, v in m.items()}
+
+    g = sis.groupby(['COD_PRODUCTO', 'DISTRITO', 'camp'])[['COSECHA', 'PRODUCCION']].sum().reset_index()
+    g = g[g.COSECHA > 0]
+    g['rend'] = g.PRODUCCION / g.COSECHA
+    prior, umbral = {}, {}
+    for cod, a in g.groupby('COD_PRODUCTO'):
+        umbral[cod] = UMBRAL_EXITO * a.rend.median()
+        prior[str(int(cod))] = float((a.rend >= umbral[cod]).mean())
+    g['exito'] = g.rend >= g.COD_PRODUCTO.map(umbral)
+    historial = {d: {} for d in distritos}
+    for (dist, cod), a in g.groupby(['DISTRITO', 'COD_PRODUCTO']):
+        if dist in distritos:
+            historial[dist][str(int(cod))] = {'exitos': int(a.exito.sum()), 'n': int(len(a))}
+
+    cfg = dict(viejo['config'])
+    cfg.update({'distritos': sorted(distritos), 'campanas_completas': CAMPANAS,
+                'umbral_exito': UMBRAL_EXITO, 'generado': date.today().isoformat()})
+    nuevo = {'config': cfg, 'cultivos': cultivos, 'familias': viejo['familias'], 'rotacion': rotacion,
+             'reglas': viejo['reglas'], 'distritos': distritos, 'calendario': calendario,
+             'historial': historial, 'prior_regional': prior}
+    with open(JSON_MODELO, 'w', encoding='utf-8') as f:
+        json.dump(nuevo, f, ensure_ascii=False, indent=1)
+    print(f'OK: {len(distritos)} distritos, {len(cultivos)} cultivos -> {JSON_MODELO}')
+
+
+if __name__ == '__main__':
+    main()
