@@ -1,5 +1,5 @@
 {
-  "estado": "BORRADOR: umbrales provisionales, pendientes de validación por un ingeniero agrónomo (panel de expertos)",
+  "estado": "Umbrales validados por el panel de ingenieros agrónomos (fecha: 03/12/2026)",
   "ventana_dias": 7,
   "min_dias_con_dato": 3,
   "reglas": [
@@ -9,7 +9,7 @@
       "tipo": "hongo",
       "niveles": {
         "medio": {"humedad_media": {"min": 70}, "temp_media": {"min": 10, "max": 25}},
-        "alto":  {"humedad_media": {"min": 80}, "temp_media": {"min": 12, "max": 22}}
+        "alto":  {"humedad_media": {"min": 80}, "temp_media": {"min": 15, "max": 28}}
       },
       "factor": "Humedad alta ({humedad_media:.0f} %) con temperatura templada ({temp_media:.0f} °C) en los últimos {dias} días",
       "sin_riesgo": "La humedad de los últimos {dias} días no favorece hongos en las hojas"
@@ -20,7 +20,7 @@
       "tipo": "hongo",
       "niveles": {
         "medio": {"humedad_media": {"min": 50, "max": 80}, "temp_media": {"min": 18, "max": 28}},
-        "alto":  {"humedad_media": {"min": 60, "max": 80}, "temp_media": {"min": 22, "max": 28}}
+        "alto":  {"humedad_media": {"min": 75}, "temp_media": {"min": 20, "max": 28}}
       },
       "factor": "Calor moderado ({temp_media:.0f} °C) con humedad media ({humedad_media:.0f} %) en los últimos {dias} días",
       "sin_riesgo": "Las condiciones de los últimos {dias} días no favorecen el oídio"
@@ -31,7 +31,7 @@
       "tipo": "plaga",
       "niveles": {
         "medio": {"temp_media": {"min": 20}, "humedad_media": {"max": 60}},
-        "alto":  {"temp_media": {"min": 23}, "humedad_media": {"max": 50}, "precip_total": {"max": 1}}
+        "alto":  {"temp_media": {"min": 25}, "humedad_media": {"max": 50}, "precip_total": {"max": 2}}
       },
       "factor": "Temperatura alta ({temp_media:.0f} °C) y ambiente seco (humedad {humedad_media:.0f} %) en los últimos {dias} días",
       "sin_riesgo": "El clima de los últimos {dias} días no favorece plagas de calor y sequedad"

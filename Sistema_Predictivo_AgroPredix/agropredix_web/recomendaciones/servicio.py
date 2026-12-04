@@ -55,9 +55,11 @@ def analisis_vigente(parcela):
     """Análisis de suelo más reciente de la parcela (None si no cargó ninguno)."""
     return parcela.analisis.first()
 
+
 # Qué % de arcilla se supone según cómo describe su tierra el agricultor (RF-0004).
-# Valores de partida: los debe validar el agrónomo del panel de expertos.
-ARCILLA_POR_TIERRA = {'suelta': 10.0, 'media': 20.0, 'pesada': 40.0}
+# Valores revisados por el panel de ingenieros agrónomos.
+ARCILLA_POR_TIERRA = {'suelta': 10.0, 'media': 20.0, 'pesada': 45.0}
+
 
 def _resumen_suelo(ranking, suelo, arcilla_declarada=False):
     """Qué valores de suelo se usaron y de dónde vienen: análisis, lo que indicó el agricultor o la zona."""

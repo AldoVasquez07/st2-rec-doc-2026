@@ -566,7 +566,7 @@ class PreguntasOpcionalesTests(PruebaBase):
 
     def test_la_tierra_pesada_sube_la_arcilla_y_se_marca_como_declarada(self):
         s = servicio.recomendar_para_parcela(self.parcela, 11, tierra='pesada')['suelo']
-        self.assertEqual(s['arcilla']['valor'], 40.0)
+        self.assertEqual(s['arcilla']['valor'], 45.0)
         self.assertTrue(s['arcilla']['declarada'])
         self.assertFalse(s['arcilla']['medido'])
 

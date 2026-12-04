@@ -1,7 +1,6 @@
 """Alertas de riesgo fitosanitario por distrito (RF-0009).
 
-Las reglas viven en `reglas_fitosanitarias.json`. Hoy son un BORRADOR: los umbrales son razonables pero genéricos
-y deben validarse con un agrónomo antes de presentarlos como resultado de la tesis. Se calculan al momento a partir
+Las reglas viven en `reglas_fitosanitarias.json`. Los umbrales fueron validados por el panel de ingenieros agrónomos. Se calculan al momento a partir
 del clima guardado por RF-0010, de modo que nunca quedan alertas viejas guardadas.
 """
 import json
