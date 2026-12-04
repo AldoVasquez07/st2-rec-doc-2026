@@ -1,0 +1,3 @@
+﻿,n_llamadas,media_s,p50_s,p95_s,p99_s,max_s
+recomendar(),1000,0.003,0.0028,0.004,0.0052,0.0089
+recomendar() + explicaciones,1000,0.0035,0.0033,0.0046,0.0061,0.0103

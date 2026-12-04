@@ -25,7 +25,7 @@ class ServicioTests(PruebaBase):
 
     def test_distrito_fuera_del_modelo(self):
         with self.assertRaises(servicio.DistritoNoCubierto):
-            servicio.clave_distrito(crear_distrito())          # Arequipa (040101)
+            servicio.clave_distrito(crear_distrito(ubigeo='049999', nombre='Inexistente'))
 
     def test_ranking_ordenado_de_mayor_a_menor(self):
         parcela = crear_parcela(self.crear_usuario(), distrito_tiabaya())
@@ -128,7 +128,7 @@ class VistasTests(PruebaBase):
         self.assertTrue(1 <= Recomendacion.objects.get().mes <= 12)
 
     def test_distrito_no_cubierto_avisa_y_no_guarda(self):
-        otra = crear_parcela(self.usuario, crear_distrito(), nombre='Otra')
+        otra = crear_parcela(self.usuario, crear_distrito(ubigeo='049999', nombre='Inexistente'), nombre='Otra')
         url = reverse('recomendaciones:generar', args=[otra.pk])
         self.assertContains(self.client.get(url), 'disponibles para los distritos')
         self.client.post(url, {'mes': '11'})

@@ -18,7 +18,7 @@ UNIVERSO = np.linspace(0, 100, 201)
 
 # ------------------------------------------------------------------ funciones de pertenencia
 def trapmf(x, a, b, c, d):
-    """Función de pertenencia trapezoidal: 0 fuera de [a,d], 1 en [b,c]."""
+    """Funcion de pertenencia trapezoidal: 0 fuera de [a,d], 1 en [b,c]."""
     x = float(x)
     if x < a or x > d:
         return 0.0
@@ -28,18 +28,14 @@ def trapmf(x, a, b, c, d):
         return (x - a) / (b - a) if b > a else 1.0
     return (d - x) / (d - c) if d > c else 1.0
 
-
 def _serie(a, b, c, d):
     return np.array([trapmf(v, a, b, c, d) for v in UNIVERSO])
 
-
 SALIDA = {'baja': _serie(0, 0, 15, 40), 'media': _serie(20, 45, 55, 80), 'alta': _serie(60, 85, 100, 100)}
-
 
 def _centroide(mu):
     s = mu.sum()
     return float((UNIVERSO * mu).sum() / s) if s > 0 else 0.0
-
 
 _C_BAJA, _C_ALTA = _centroide(SALIDA['baja']), _centroide(SALIDA['alta'])
 
@@ -52,9 +48,9 @@ def cargar_modelo(ruta):
         return json.load(f)
 
 
-# ------------------------------------------------------------------ fuzzificación e inferencia
+# ------------------------------------------------------------------ fuzzificacion e inferencia
 def fuzzificar(cultivo, e, omitir=()):
-    """Convierte las entradas en grados de pertenencia. Un dato desconocido vale 0.5/0.5 (máxima incertidumbre)."""
+    """Convierte las entradas en grados de pertenencia. Un dato desconocido vale 0.5/0.5 (maxima incertidumbre)."""
     def par(nombre, valor, params):
         if valor is None or nombre in omitir:
             return 0.5, 0.5
@@ -80,17 +76,20 @@ def fuzzificar(cultivo, e, omitir=()):
 
 
 def evaluar_reglas(reglas, grados):
-    """Mamdani: fuerza = mínimo de las condiciones (OR dentro de una variable = máximo);
-    agregación por máximo; defuzzificación por centroide. Devuelve (índice 0-100, reglas activadas)."""
+    """Mamdani: fuerza = mínimo de las condiciones (OR dentro de una variable = maximo);
+    agregacion por maximo; defuzzificacion por centroide. Devuelve (índice 0-100, reglas activadas)."""
     agregado = np.zeros_like(UNIVERSO)
     activadas = []
     for r in reglas:
         fuerza = 1.0
         for var, terminos in r['si'].items():
+            if isinstance(terminos, str):
+                terminos = [terminos]
             fuerza = min(fuerza, max(grados[var][t] for t in terminos))
         if fuerza > 0:
             agregado = np.maximum(agregado, np.minimum(fuerza, SALIDA[r['entonces']]))
-            activadas.append({'id': r['id'], 'fuerza': round(float(fuerza), 3), 'nivel': r['entonces'], 'texto': r['texto']})
+            activadas.append({'id': r['id'], 'fuerza': round(float(fuerza), 3), 'nivel': r['entonces'], 'texto': r['texto'],
+                              'fuente': r.get('fuente')})
     if agregado.sum() == 0:
         return 0.0, activadas
     s = (_centroide(agregado) - _C_BAJA) / (_C_ALTA - _C_BAJA) * 100.0
@@ -104,7 +103,7 @@ def idoneidad(modelo, cod, entradas, omitir=()):
 
 
 def influencia(modelo, cod, entradas, omitir=()):
-    """Cuánto aporta cada factor: índice con el factor menos el índice sin él (positivo = ayuda, negativo = perjudica)."""
+    """Cuanto aporta cada factor: índice con el factor menos el índice sin él (positivo = ayuda, negativo = perjudica)."""
     base, _, _ = idoneidad(modelo, cod, entradas, omitir)
     out = {}
     for v in ('temperatura', 'ph', 'textura', 'antecesor'):
@@ -129,7 +128,7 @@ def certeza_bayes(modelo, distrito, cod, n_faltantes=0):
             'factor_datos': factor, 'certeza_pct': float(100 * media * factor)}
 
 
-# ------------------------------------------------------------------ rotación y recomendación
+# ------------------------------------------------------------------ rotacion y recomendacion
 def _norm(s):
     return ''.join(c for c in unicodedata.normalize('NFD', str(s).lower()) if unicodedata.category(c) != 'Mn').strip()
 
@@ -161,7 +160,7 @@ def _resolver_nombre(modelo, texto):
 
 def recomendar(modelo, distrito, mes, antecesor=None, ph=None, arcilla=None, temp_media=None, omitir=()):
     """Ranking de cultivos para un distrito y un mes. ph/arcilla/temp_media reemplazan a las estimaciones
-    (p. ej. un análisis de laboratorio). 'omitir' fuerza a tratar un dato como desconocido."""
+    (p. ej. un analisis de laboratorio). 'omitir' fuerza a tratar un dato como desconocido."""
     distrito = distrito.upper()
     d = modelo['distritos'][distrito]
     cm = d['clima'][str(int(mes))]
@@ -197,7 +196,7 @@ def recomendar(modelo, distrito, mes, antecesor=None, ph=None, arcilla=None, tem
     return res
 
 
-# ------------------------------------------------------------------ explicación (RF-0008)
+# ------------------------------------------------------------------ explicacion (RF-0008)
 def _palabra(mu):
     return 'muy adecuado' if mu >= 0.8 else 'adecuado' if mu >= 0.5 else 'regular' if mu >= 0.2 else 'poco adecuado'
 
@@ -212,7 +211,7 @@ def explicar(r, modelo, detallado=False):
     ctx, g, b = r['_ctx'], r['grados'], r['bayes']
     ant = ctx['antecesor']
     rot = {'favorable': 'ayuda al siguiente cultivo', 'neutro': 'no ayuda ni perjudica', 'desfavorable': 'no conviene repetir esa familia',
-           None: 'no se registró'}[ctx['rotacion']]
+           None: 'no se registro'}[ctx['rotacion']]
     lineas = [f"{r['puesto']}. {r['cultivo']}: idoneidad {r['idoneidad']:.0f}/100 ({r['nivel']}), certeza {r['certeza_pct']:.0f}%",
               f"   • Clima de {MESES[ctx['mes'] - 1]}: {_palabra(g['temperatura']['adecuada'])}. "
               f"Acidez del suelo: {_palabra(g['ph']['adecuado'])}. Tipo de suelo: {_palabra(g['textura']['adecuada'])}.",

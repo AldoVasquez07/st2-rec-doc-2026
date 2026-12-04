@@ -69,8 +69,6 @@ def enviar(r):
     canal = preferencias_de(r.usuario).canal
     if canal == 'push':
         ok = _push(r)
-    elif canal == 'sms':
-        ok = _sms(r) if settings.SMS_HABILITADO else False
     else:
         ok = True                              # "app": ya es visible en el panel
     if ok:

@@ -103,4 +103,3 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 VAPID_PUBLIC_KEY = config('VAPID_PUBLIC_KEY', default='')
 VAPID_PRIVATE_KEY = config('VAPID_PRIVATE_KEY', default='')      # ruta al archivo .pem
 VAPID_CONTACTO = config('VAPID_CONTACTO', default='mailto:admin@agropredix.pe')
-SMS_HABILITADO = config('SMS_HABILITADO', default=False, cast=bool)

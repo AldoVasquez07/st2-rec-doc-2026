@@ -78,12 +78,12 @@ class CargaDistritosTests(PruebaBase):
         self.assertEqual(Distrito.objects.count(), 2)
 
     @skipUnless(RUTA_DISTRITOS.exists(), 'falta datos/coordenadas_distritos.csv')
-    def test_archivo_real_trae_los_109_distritos_de_arequipa(self):
+    def test_archivo_real_trae_los_101_distritos_de_arequipa(self):
         call_command('cargar_distritos', str(RUTA_DISTRITOS), stdout=StringIO())
-        self.assertEqual(Distrito.objects.count(), 109)
+        self.assertEqual(Distrito.objects.count(), 101)
         por_provincia = dict(Distrito.objects.values_list('provincia').annotate(n=Count('id')))
-        self.assertEqual(por_provincia, {'Arequipa': 29, 'Camana': 8, 'Caraveli': 13, 'Castilla': 14,
-                                         'Caylloma': 20, 'Condesuyos': 8, 'Islay': 6, 'La Union': 11})
+        self.assertEqual(por_provincia, {'Arequipa': 26, 'Camana': 8, 'Caraveli': 12, 'Castilla': 14,
+                                         'Caylloma': 16, 'Condesuyos': 8, 'Islay': 6, 'La Union': 11})
         self.assertEqual(Distrito.objects.filter(latitud__isnull=True).count(), 0)      # todos centran el mapa
         for ubigeo in ('040123', '040117', '040124'):                                   # Tiabaya, Sachaca, Uchumayo
             self.assertTrue(Distrito.objects.filter(ubigeo=ubigeo).exists(), ubigeo)

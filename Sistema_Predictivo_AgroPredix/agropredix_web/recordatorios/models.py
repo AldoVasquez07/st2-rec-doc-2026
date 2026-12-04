@@ -10,7 +10,6 @@ class PreferenciaRecordatorio(models.Model):
     class Canal(models.TextChoices):
         APP = 'app', 'Solo dentro de la app'
         PUSH = 'push', 'Notificación en el celular (push)'
-        SMS = 'sms', 'Mensaje de texto (SMS)'
 
     usuario = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                    related_name='pref_recordatorios')
